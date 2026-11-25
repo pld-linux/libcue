@@ -1,16 +1,20 @@
+#
+# Conditional build:
+%bcond_without	tests	# unit tests
+#
 Summary:	CUE Sheet Parser Library
 Summary(pl.UTF-8):	Biblioteka analizująca Cue Sheet
 Name:		libcue
-Version:	2.3.0
+Version:	2.4.3
 Release:	1
 License:	GPL v2, parts BSD-like
 Group:		Libraries
 #Source0Download: https://github.com/lipnitsk/libcue/releases
 Source0:	https://github.com/lipnitsk/libcue/archive/v%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	a3daa638ba0bf8581c750e6ea6e82a52
+# Source0-md5:	8258248d13277da14ddb0fc3670a74f0
 URL:		https://github.com/lipnitsk/libcue
 BuildRequires:	bison
-BuildRequires:	cmake >= 2.8
+BuildRequires:	cmake >= 3.10
 BuildRequires:	flex
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
@@ -52,6 +56,10 @@ cd build
 %cmake ..
 
 %{__make}
+
+%if %{with tests}
+%{__make} test
+%endif
 
 %install
 rm -rf $RPM_BUILD_ROOT
