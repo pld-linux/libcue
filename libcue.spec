@@ -13,9 +13,9 @@ Group:		Libraries
 Source0:	https://github.com/lipnitsk/libcue/archive/v%{version}/%{name}-%{version}.tar.gz
 # Source0-md5:	8258248d13277da14ddb0fc3670a74f0
 URL:		https://github.com/lipnitsk/libcue
-BuildRequires:	bison
+BuildRequires:	bison >= 2.4
 BuildRequires:	cmake >= 3.10
-BuildRequires:	flex
+BuildRequires:	flex >= 2.5.35
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -38,7 +38,7 @@ po raz ostatni w lutym 2006.
 Summary:	Header files for libcue library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki libcue
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
+Requires:	%{name}%{?_isa} = %{version}-%{release}
 Obsoletes:	libcue-static < 2.1
 
 %description devel
@@ -76,12 +76,12 @@ rm -rf $RPM_BUILD_ROOT
 %files
 %defattr(644,root,root,755)
 %doc ChangeLog LICENSE README.md
-%attr(755,root,root) %{_libdir}/libcue.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libcue.so.2
+%{_libdir}/libcue.so.*.*.*
+%ghost %{_libdir}/libcue.so.2
 
 %files devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libcue.so
+%{_libdir}/libcue.so
 %{_includedir}/libcue.h
 %{_includedir}/libcue
 %{_pkgconfigdir}/libcue.pc
